@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>HTTP 接口测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background: #f5f5f5;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 6px;
+            margin-right: 10px;
+        }
+
+        pre {
+            background: #222;
+            color: #0f0;
+            padding: 15px;
+            max-height: 300px;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Java HttpURLConnection 前端测试</h1>
+
+<!-- GET 请求 -->
+<h2>① GET 请求</h2>
+<button onclick="sendGet()">发送 GET 请求</button>
+
+<!-- POST 请求 -->
+<h2>② POST 请求</h2>
+<input id="username" placeholder="username"/>
+<input id="password" placeholder="password"/>
+<button onclick="sendPost()">发送 POST 请求</button>
+
+<!-- 返回结果 -->
+<h2>③ 响应结果</h2>
+<pre id="result">等待请求...</pre>
+
+<script>
+    const resultEl = document.getElementById("result");
+
+    // GET 请求（对应你 main 方法）
+    function sendGet() {
+        resultEl.textContent = "GET 请求中...";
+
+        fetch("https://httpbin.org/get?name=John&age=20")
+            .then(res => res.text())
+            .then(data => {
+                resultEl.textContent = data;
+            })
+            .catch(err => {
+                resultEl.textContent = "请求失败：" + err;
+            });
+    }
+
+    // POST 请求（对应 postTest）
+    function sendPost() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        resultEl.textContent = "POST 请求中...";
+
+        fetch("https://httpbin.org/post", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        })
+            .then(res => res.text())
+            .then(data => {
+                resultEl.textContent = data;
+            })
+            .catch(err => {
+                resultEl.textContent = "请求失败：" + err;
+            });
+    }
+</script>
+
+</body>
+</html>
